@@ -1003,3 +1003,373 @@ td:nth-child(2) {
     }
 }
 
+/* =========================================
+   KANORA DIGITAL
+   DEVELOPER PROFILE & FOOTER
+   ========================================= */
+
+.developer-footer {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(
+        135deg,
+        #101915,
+        #141f1a,
+        #19251f
+    );
+
+    color: #f1f3ed;
+    padding: 0 25px 65px;
+    box-sizing: border-box;
+    font-family: inherit;
+    overflow: visible;
+}
+
+/* GARIS ATAS */
+
+.footer-top-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #263b30,
+        #a8c3a0,
+        #263b30
+    );
+}
+
+/* CONTAINER */
+
+.footer-container {
+    max-width: 1100px;
+    margin: auto;
+    padding-top: 65px;
+}
+
+/* JUDUL */
+
+.footer-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.footer-heading h2 {
+    color: #a8c3a0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0 0 15px;
+}
+
+.footer-heading p {
+    color: #e0e9df;
+    font-size: 19px;
+    margin: 0;
+}
+
+/* KARTU DEVELOPER */
+
+.developer-card {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+
+    padding: 40px 50px;
+    min-height: 220px;
+
+    background: linear-gradient(
+        120deg,
+        #192820,
+        #263b30
+    );
+
+    border: 1px solid rgba(168,195,160,0.3);
+    border-radius: 22px;
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,0.18),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+
+    box-sizing: border-box;
+}
+
+/* AVATAR */
+
+.developer-avatar {
+    width: 110px;
+    height: 110px;
+    min-width: 110px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #dce8d8;
+    border: 4px solid rgba(168,195,160,0.45);
+    border-radius: 50%;
+}
+
+.developer-avatar span {
+    color: #263b30;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+/* INFORMASI DEVELOPER */
+
+.developer-info {
+    flex: 1;
+}
+
+.developer-info h3 {
+    color: #b9d1ae;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin: 0 0 16px;
+}
+
+.developer-info p {
+    color: #e6ece4;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 7px 0;
+}
+
+.developer-description {
+    max-width: 750px;
+    margin-top: 14px !important;
+}
+
+/* NAVIGASI */
+
+.footer-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 35px;
+    margin: 45px 0 38px;
+}
+
+.footer-navigation a {
+    color: #e0e9df;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+.footer-navigation a:hover {
+    color: #a8c3a0;
+    transform: translateY(-3px);
+}
+
+/* COPYRIGHT */
+
+.footer-copyright {
+    border-top: 1px solid rgba(168,195,160,0.3);
+    text-align: center;
+    padding-top: 20px;
+}
+
+.footer-copyright p {
+    color: #c8d4c5;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* BACK TO TOP */
+
+.back-to-top {
+    position: absolute;
+    right: 35px;
+    bottom: -15px;
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    border: 1px solid #789777;
+
+    background: #263b30;
+    color: #e4eee0;
+
+    font-size: 36px;
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px rgba(0,0,0,0.25);
+    transition: 0.3s ease;
+}
+
+.back-to-top:hover {
+    background: #405c47;
+    transform: translateY(-5px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .developer-footer {
+        padding: 0 18px 55px;
+    }
+
+    .footer-container {
+        padding-top: 45px;
+    }
+
+    .footer-heading h2 {
+        font-size: 27px;
+    }
+
+    .footer-heading p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .developer-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 22px;
+        gap: 20px;
+    }
+
+    .developer-info h3 {
+        font-size: 21px;
+    }
+
+    .developer-info p {
+        font-size: 14px;
+    }
+
+    .footer-navigation {
+        gap: 20px;
+        margin: 35px 0;
+    }
+
+    .footer-navigation a {
+        font-size: 14px;
+    }
+
+    .footer-copyright p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .back-to-top {
+        width: 52px;
+        height: 52px;
+        font-size: 29px;
+        right: 20px;
+    }
+}
+
+
+/* Tombol Kembali ke Atas */
+
+.back-to-top {
+    position: absolute;
+    right: 35px;
+    bottom: -15px;
+
+    width: 72px;
+    height: 72px;
+
+    border-radius: 50%;
+    border: 1px solid #094e27;
+
+    background: #4de757;
+    color: #ffffff;
+
+    font-size: 42px;
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s ease;
+}
+
+.back-to-top:hover {
+    background: #0d8944;
+    transform: translateY(-5px);
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .developer-footer {
+        padding: 0 18px 55px;
+    }
+
+    .footer-container {
+        padding-top: 45px;
+    }
+
+    .footer-heading h2 {
+        font-size: 29px;
+    }
+
+    .footer-heading p {
+        font-size: 16px;
+    }
+
+    .developer-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 22px;
+        gap: 20px;
+    }
+
+    .developer-info h3 {
+        font-size: 22px;
+    }
+
+    .developer-info p {
+        font-size: 15px;
+    }
+
+    .footer-navigation {
+        gap: 20px;
+        margin: 35px 0;
+    }
+
+    .footer-navigation a {
+        font-size: 15px;
+    }
+
+    .footer-copyright p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .back-to-top {
+        width: 55px;
+        height: 55px;
+        font-size: 32px;
+        right: 20px;
+    }
+
+}
+html {
+    scroll-behavior: smooth;
+}
+
+section[id] {
+    scroll-margin-top: 90px;
+}
+
+.footer-navigation a {
+    cursor: pointer;
+    pointer-events: auto;
+}

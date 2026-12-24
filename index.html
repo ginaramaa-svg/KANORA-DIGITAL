@@ -1,720 +1,481 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101915">
-    <meta name="description" content="KANORA DIGITAL — observatorium digital untuk memahami data kependudukan Kecamatan Kanor.">
 
-    <title>KANORA DIGITAL — TUNGGAL DATA KANOR</title>
+    <title>KANORA DIGITAL | Data Kependudukan Kecamatan Kanor</title>
+
+    <meta name="description" content="Portal informasi dan analisis data kependudukan Kecamatan Kanor, Kabupaten Bojonegoro.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
 
-    <header class="site-header" id="top">
-        <a class="brand" href="#home" aria-label="KANORA DIGITAL beranda">
-            <span class="brand-mark">
-                <i></i>
-                <i></i>
-                <i></i>
-            </span>
+    <header class="header">
+        <div class="container nav-wrap">
 
-            <span class="brand-copy">
-                <b>KANORA</span></b>
-                <small>TUGGAL DATA KANOR</small>
-            </span>
-        </a>
+            <a href="#beranda" class="brand">
+                <span class="brand-mark">K</span>
+                <span>
+                    <strong>KANORA DIGITAL</strong>
+                    <small>PORTAL DATA KEPENDUDUKAN</small>
+                </span>
+            </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">
-            <span></span>
-            <span></span>
-        </button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi">
+                ☰
+            </button>
 
-        <nav class="main-nav" id="mainNav">
-            <a class="nav-link active" href="#home">Beranda</a>
-            <a class="nav-link" href="#observatory">Pusat Informasi</a>
-            <a class="nav-link" href="#explore">Jelajahi Desa</a>
-            <a class="nav-link" href="#insights">Wawasan Data</a>
-            <a class="nav-link" href="#about">Tentang</a>
-            <a class="nav-cta" href="#observatory">Buka pusat informasi <span>↗</span></a>
-        </nav>
+            <nav class="nav" id="mainNav">
+                <a href="#beranda">Beranda</a>
+                <a href="#statistik">Statistik</a>
+                <a href="#peta">Peta Wilayah</a>
+                <a href="#analisis">Analisis</a>
+                <a href="#desa">Data Desa</a>
+                <a href="#metodologi">Sumber Data</a>
+            </nav>
+
+        </div>
     </header>
 
+
     <main>
-        <!-- BAGIAN PEMBUKA -->
-        <section class="hero section-shell" id="home">
-            <div class="hero-copy reveal">
-                <div class="eyebrow">
-                    <span class="live-dot"></span>
-                    PLATFORM INFORMASI KEPENDUDUKAN KECAMATAN KANOR
-                    <span class="eyebrow-line"></span>
+
+        <!-- BERANDA -->
+
+        <section class="hero" id="beranda">
+            <div class="container hero-content">
+
+                <div class="hero-label">
+                    PORTAL INFORMASI WILAYAH
                 </div>
 
                 <h1>
-                    Mengenal<br>
-                    <em>Kanor</em> Memahami<br>
-                    Perubahannya<span class="title-period">.</span>
+                    Data Kependudukan
+                    <span>Kecamatan Kanor</span>
                 </h1>
 
-                <p class="hero-description">
-                    Sebuah observatorium digital untuk membaca, menjelajahi, dan memahami dinamika kependudukan Kecamatan Kanor melalui data yang terstruktur.
-                </p>
-
-                <div class="hero-actions">
-                    <a class="button-primary" href="#observatory">
-                        Jelajahi data <span>↗</span>
-                    </a>
-                    <a class="text-link" href="#explore">
-                        Lihat direktori desa <span>↓</span>
-                    </a>
-                </div>
-
-                <div class="hero-meta">
-                    <div>
-                        <span class="meta-label">PERIODE DATA</span>
-                        <b>2022 — 2026</b>
-                    </div>
-
-                    <div>
-                        <span class="meta-label">CAKUPAN DATASET</span>
-                        <b>25 Desa</b>
-                    </div>
-
-                    <div>
-                        <span class="meta-label">FOKUS</span>
-                        <b>Kependudukan</b>
-                    </div>
-                </div>
-            </div>
-
-            <div class="hero-visual reveal">
-                <div class="visual-topline">
-                    <span>01 / PEMAHAMAN WILAYAH</span>
-                    <span class="visual-status"><i></i> VISUALISASI WILAYAH </span>
-                </div>
-
-                <div class="terrain-frame" id="terrainFrame">
-                    <canvas id="terrainCanvas" aria-label="Ilustrasi lanskap 3D konseptual kawasan pedesaan"></canvas>
-
-                    <div class="terrain-fallback" id="terrainFallback">
-                        <div class="fallback-grid"></div>
-                        <div class="fallback-island">
-                            <span></span>
-                            <i></i>
-                            <b></b>
-                        </div>
-                        <small>PRATINJAU LANSKAP 3D</small>
-                    </div>
-
-                    <div class="terrain-label label-north">
-                        <span>01</span>
-                        <b>BENTANG ALAM PEDESAAN</b>
-                    </div>
-
-                    <div class="terrain-label label-east">
-                        <span>02</span>
-                        <b>ANALISIS WILAYAH</b>
-                    </div>
-
-                    <div class="terrain-coordinates">
-                        KANOR, BOJONEGORO<br>
-                        POTRET WILAYAH
-                    </div>
-
-                    <div class="terrain-controls">
-                        <button id="rotateScene" aria-label="Putar lanskap">⟳</button>
-                        <button id="resetScene" aria-label="Atur ulang tampilan">⌖</button>
-                    </div>
-                </div>
-
-                <div class="visual-caption">
-                    <span>VISUALISASI KONSEPTUAL</span>
-                    <span>BUKAN PETA BATAS ADMINISTRATIF</span>
-                </div>
-            </div>
-
-            <div class="hero-bottomline">
-                <span>JELAJAHI LEBIH LANJUT <i>↓</i></span>
-                <span class="hero-index">001 — PUSAT INFORMASI WILAYAH</span>
-            </div>
-        </section>
-
-        <!-- INFORMASI BERGULIR -->
-        <section class="ticker" aria-label="Ringkasan cakupan platform">
-            <div class="ticker-track">
-                <span>INFORMASI WILAYAH</span>
-                <b>✳</b>
-                <span>INFORMASI PENDUDUK</span>
-                <b>✳</b>
-                <span>INFORMASI DESA</span>
-                <b>✳</b>
-                <span>TRANSPARANSI DATA</span>
-                <b>✳</b>
-                <span>INFORMASI WILAYAH</span>
-                <b>✳</b>
-                <span>INFORMASI PENDUDUK</span>
-                <b>✳</b>
-                <span>INFORMASI DESA</span>
-                <b>✳</b>
-                <span>TRANSPARANSI DATA</span>
-                <b>✳</b>
-            </div>
-        </section>
-
-        <!-- BAGIAN PUSAT INFORMASI -->
-        <section class="section-shell observatory-section" id="observatory">
-            <div class="section-heading reveal">
-                <div>
-                    <div class="eyebrow">02 / PUSAT INFORMASI</div>
-                    <h2>
-                        MENGENALI KARAKTER WILAYAH<br>
-                        <em>MENGENAL KANOR MELALUI DATA.</em>
-                    </h2>
-                </div>
-
                 <p>
-                    Jelajahi informasi kependudukan Kecamatan Kanor dari tahun ke tahun. Temukan gambaran jumlah penduduk di setiap desa melalui data yang telah disajikan.
-                </p>
-            </div>
-
-            <div class="data-toolbar reveal">
-                <div>
-                    <span class="toolbar-label">PILIH PERIODE</span>
-
-                    <div class="year-tabs" id="yearTabs">
-                        <button data-year="2022">2022</button>
-                        <button data-year="2023">2023</button>
-                        <button data-year="2024">2024</button>
-                        <button data-year="2025">2025</button>
-                        <button class="selected" data-year="2026">2026</button>
-                    </div>
-                </div>
-
-                <div class="dataset-stamp">
-                    <span class="stamp-dot"></span>
-                    <span>DATASET KEPENDUDUKAN</span>
-                    <b id="activeYearStamp">2026</b>
-                </div>
-            </div>
-
-            <div class="metric-grid reveal">
-                <article class="metric-card metric-featured">
-                    <div class="metric-head">
-                        <span>TOTAL PENDUDUK</span>
-                        <span class="metric-symbol">◎</span>
-                    </div>
-
-                    <strong id="totalValue">62.924</strong>
-
-                    <div class="metric-foot">
-                        <span id="totalYear">Jumlah pada 2026</span>
-                        <span class="metric-unit">JIWA</span>
-                    </div>
-
-                    <div class="metric-orbit"></div>
-                </article>
-
-                <article class="metric-card">
-                    <div class="metric-head">
-                        <span>LAKI-LAKI</span>
-                        <span class="gender-symbol male-symbol">♂</span>
-                    </div>
-
-                    <strong id="maleValue">31.660</strong>
-
-                    <div class="metric-foot">
-                        <span id="maleShare">50,3% dari total</span>
-                        <span class="metric-unit">JIWA</span>
-                    </div>
-
-                    <div class="share-track">
-                        <i id="maleShareBar" class="male-fill"></i>
-                    </div>
-                </article>
-
-                <article class="metric-card">
-                    <div class="metric-head">
-                        <span>PEREMPUAN</span>
-                        <span class="gender-symbol female-symbol">♀</span>
-                    </div>
-
-                    <strong id="femaleValue">31.264</strong>
-
-                    <div class="metric-foot">
-                        <span id="femaleShare">49,7% dari total</span>
-                        <span class="metric-unit">JIWA</span>
-                    </div>
-
-                    <div class="share-track">
-                        <i id="femaleShareBar" class="female-fill"></i>
-                    </div>
-                </article>
-
-                <article class="metric-card metric-muted">
-                    <div class="metric-head">
-                        <span>DESA TERDATA</span>
-                        <span class="metric-symbol">⌂</span>
-                    </div>
-
-                    <strong>25</strong>
-
-                    <div class="metric-foot">
-                        <span>Cakupan dalam dataset</span>
-                        <span class="metric-unit">DESA</span>
-                    </div>
-
-                    <div class="metric-mini-bars">
-                        <i></i><i></i><i></i><i></i>
-                        <i></i><i></i><i></i><i></i>
-                        <i></i><i></i><i></i><i></i>
-                    </div>
-                </article>
-            </div>
-
-            <div class="analytics-grid reveal">
-                <article class="surface-card trend-card">
-                    <div class="card-heading">
-                        <div>
-                            <span class="card-kicker">TREN PENDUDUK / 5 TAHUN</span>
-                            <h3>Perubahan jumlah penduduk</h3>
-                        </div>
-
-                        <span class="unit-chip">JIWA</span>
-                    </div>
-
-                    <div class="chart-area">
-                        <canvas id="populationChart" role="img" aria-label="Grafik jumlah penduduk tahun 2022 sampai 2026"></canvas>
-                    </div>
-
-                    <div class="chart-foot">
-                        <span><i class="legend-line"></i> Total penduduk</span>
-                        <span id="trendSummary">2022—2026 · +831 jiwa</span>
-                    </div>
-                </article>
-
-                <article class="surface-card composition-card">
-                    <div class="card-heading">
-                        <div>
-                            <span class="card-kicker">KOMPOSISI JENIS KELAMIN</span>
-                            <h3>Komposisi penduduk</h3>
-                        </div>
-
-                        <span class="unit-chip" id="compositionYear">2026</span>
-                    </div>
-
-                    <div class="donut-wrap">
-                        <div class="donut" id="genderDonut">
-                            <div class="donut-center">
-                                <strong id="donutTotal">62.924</strong>
-                                <span>TOTAL JIWA</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="composition-legend">
-                        <div>
-                            <span class="legend-key male-key"></span>
-                            <span>Laki-laki</span>
-                            <b id="legendMale">31.660</b>
-                        </div>
-
-                        <div>
-                            <span class="legend-key female-key"></span>
-                            <span>Perempuan</span>
-                            <b id="legendFemale">31.264</b>
-                        </div>
-                    </div>
-                </article>
-            </div>
-
-            <div class="data-note reveal">
-                <span class="note-icon">i</span>
-
-                <p>
-                    <b>Catatan sumber dan pembacaan.</b>
-                    Angka di atas bersumber dari file Excel dan didapat dari portal satu data Bojonegoro. Angka ditampilkan per tahun dalam satuan jiwa; data ini hanya mencangkup tahun 2022—2026.
+                    Portal informasi yang menyajikan data jumlah penduduk,
+                    komposisi jenis kelamin, perkembangan tahunan,
+                    dan perbandingan kependudukan antar desa
+                    di Kecamatan Kanor, Kabupaten Bojonegoro.
                 </p>
 
-                <a href="#methodology">Metodologi dan sumber ↗</a>
-            </div>
-        </section>
-
-        <!-- BAGIAN JELAJAHI DESA -->
-        <section class="explore-section" id="explore">
-            <div class="section-shell">
-                <div class="section-heading reveal">
+                <div class="hero-info">
                     <div>
-                        <div class="eyebrow">03 / DIREKTORI DESA</div>
-                        <h2>
-                            Jelajahi<br>
-                            <em>data setiap desa.</em>
-                        </h2>
-                    </div>
-
-                    <p>
-                        Telusuri 25 nama desa dan bandingkan jumlah penduduk laki-laki, perempuan, serta total berdasarkan tahun yang dipilih.
-                    </p>
-                </div>
-
-                <div class="explore-layout reveal">
-                    <div class="village-intro">
-                        <div class="intro-index">KANOR / 25 DESA</div>
-
-                        <h3>
-                            Satu wilayah.<br>
-                            <em>Beragam karakteristik.</em>
-                        </h3>
-
-                        <p>
-                            Setiap entri menyajikan ringkasan angka yang tercatat dalam dataset. Pilih desa untuk membuka detail dan membandingkan perubahannya.
-                        </p>
-
-                        <div class="intro-stat">
-                            <strong>25</strong>
-                            <span>DESA DALAM DATASET</span>
-                        </div>
-
-                        <div class="intro-line"></div>
-
-                        <div class="intro-bottom">
-                            DATA DESA<br>
-                            2022 — 2026
-                        </div>
-                    </div>
-
-                    <div class="village-browser">
-                        <div class="browser-head">
-                            <div>
-                                <span class="card-kicker">DAFTAR DESA</span>
-                                <h3>Direktori desa</h3>
-                            </div>
-
-                            <div class="browser-count">
-                                <b id="villageCount">25</b>
-                                <span>ENTRI</span>
-                            </div>
-                        </div>
-
-                        <div class="browser-controls">
-                            <label class="search-field">
-                                <span>⌕</span>
-                                <input type="search" id="villageSearch" placeholder="Cari nama desa..." aria-label="Cari nama desa">
-                            </label>
-
-                            <select id="directoryYear" aria-label="Pilih tahun data">
-                                <option>2026</option>
-                                <option>2025</option>
-                                <option>2024</option>
-                                <option>2023</option>
-                                <option>2022</option>
-                            </select>
-                        </div>
-
-                        <div class="village-list" id="villageList"></div>
-
-                        <div class="browser-foot">
-                            <span id="directoryHint">Menampilkan 25 desa</span>
-                            <span>PILIH DESA UNTUK MELIHAT DETAIL ↗</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="village-detail surface-card" id="villageDetail" aria-live="polite">
-                    <div class="detail-empty">
-                        <span class="detail-icon">＋</span>
-
-                        <div>
-                            <b>Pilih salah satu desa</b>
-                            <p>Detail jumlah penduduk dan perbandingan lima tahun akan ditampilkan di sini.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BAGIAN WAWASAN DATA -->
-        <section class="section-shell insights-section" id="insights">
-            <div class="section-heading reveal">
-                <div>
-                    <div class="eyebrow">04 / WAWASAN BERDASARKAN DATA</div>
-                    <h2>
-                        Memahami pola<br>
-                        <em>melalui data.</em>
-                    </h2>
-                </div>
-
-                <p>
-                    Ringkasan analitis dihitung langsung dari data tahunan. Temuan bersifat deskriptif dan tidak menjelaskan penyebab perubahan.
-                </p>
-            </div>
-
-            <div class="insight-grid reveal">
-                <article class="insight-card insight-main">
-                    <span class="insight-number">01 / PERUBAHAN LIMA TAHUN</span>
-
-                    <div class="insight-value" id="fiveYearChange">+831</div>
-
-                    <span class="insight-unit">JIWA · 2022 → 2026</span>
-
-                    <h3>Perubahan jumlah penduduk</h3>
-
-                    <p id="fiveYearText">
-                        Jumlah penduduk dalam dataset bertambah 831 jiwa antara 2022 dan 2026.
-                    </p>
-
-                    <div class="insight-sparkline" id="insightSparkline"></div>
-                </article>
-
-                <article class="insight-card">
-                    <span class="insight-number">02 / JUMLAH TERTINGGI</span>
-
-                    <div class="insight-value small-value" id="largestVillage">Bakung</div>
-
-                    <span class="insight-unit" id="largestValue">4.301 JIWA · 2026</span>
-
-                    <h3>Jumlah tertinggi</h3>
-
-                    <p>Desa dengan total penduduk tertinggi pada periode yang sedang dipilih.</p>
-                </article>
-
-                <article class="insight-card">
-                    <span class="insight-number">03 / JUMLAH TERENDAH</span>
-
-                    <div class="insight-value small-value" id="smallestVillage">Piyak</div>
-
-                    <span class="insight-unit" id="smallestValue">1.125 JIWA · 2026</span>
-
-                    <h3>Jumlah terendah</h3>
-
-                    <p>Desa dengan total penduduk terendah pada periode yang sedang dipilih.</p>
-                </article>
-
-                <article class="insight-card">
-                    <span class="insight-number">04 / SELISIH JENIS KELAMIN</span>
-
-                    <div class="insight-value" id="genderGap">396</div>
-
-                    <span class="insight-unit">JIWA · 2026</span>
-
-                    <h3>Selisih komposisi</h3>
-
-                    <p id="genderGapText">
-                        Selisih jumlah penduduk laki-laki dan perempuan pada tahun terpilih.
-                    </p>
-                </article>
-            </div>
-
-            <div class="ranking-panel surface-card reveal">
-                <div class="ranking-heading">
-                    <div>
-                        <span class="card-kicker">5 TERATAS / TAHUN TERPILIH</span>
-                        <h3>Desa dengan jumlah penduduk tertinggi</h3>
-                    </div>
-
-                    <span class="unit-chip" id="rankingYear">2026</span>
-                </div>
-
-                <div class="ranking-bars" id="rankingBars"></div>
-            </div>
-        </section>
-
-        <!-- BAGIAN METODOLOGI -->
-        <section class="methodology-section" id="methodology">
-            <div class="section-shell methodology-layout">
-                <div class="methodology-heading reveal">
-                    <div class="eyebrow">05 / TRANSPARANSI DATA</div>
-
-                    <h2>
-                        Angka perlu<br>
-                        <em>dipahami konteksnya.</em>
-                    </h2>
-
-                    <p>
-                        Kepercayaan terhadap informasi dimulai dari keterbukaan sumber, periode, satuan, dan batasan data.
-                    </p>
-                </div>
-
-                <div class="methodology-content reveal">
-                    <article>
-                        <span>01</span>
-                        <div>
-                            <h3>Sumber data</h3>
-                            <p>Portal Satu Data Kabupaten Bojonegoro</p>
-                        </div>
-                    </article>
-
-                    <article>
-                        <span>02</span>
-                        <div>
-                            <h3>Cakupan dan periode</h3>
-                            <p>Data kependudukan menurut desa dan jenis kelamin, mencakup 25 desa untuk tahun 2022–2026.</p>
-                        </div>
-                    </article>
-
-                    <article>
-                        <span>03</span>
-                        <div>
-                            <h3>Variabel dan satuan</h3>
-                            <p>Jumlah penduduk laki-laki, perempuan, dan total. Seluruh angka ditampilkan dalam satuan jiwa.</p>
-                        </div>
-                    </article>
-
-                    <article>
-                        <span>04</span>
-                        <div>
-                            <h3>Batasan interpretasi</h3>
-                            <p>Dataset digunakan sesuai isi file yang diberikan. Tidak digunakan untuk menyimpulkan penyebab perubahan, kondisi sosial, atau batas geografis desa.</p>
-                        </div>
-                    </article>
-
-                    <article>
-                        <span>05</span>
-                        <div>
-                            <h3>Akumulasi lima tahun</h3>
-                            <p>Penjumlahan total tahunan 2022–2026 adalah 313.084 jiwa-periode. Angka ini merupakan akumulasi lintas tahun, bukan jumlah penduduk pada satu tahun.</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- BAGIAN TENTANG KAMI -->
-        <section class="about-section section-shell" id="about">
-            <div class="about-top reveal">
-                <div>
-                    <div class="eyebrow">06 / IDENTITAS PROYEK</div>
-
-                    <h2>
-                        Menghadirkan<br>
-                        <em>data wilayah yang lebih mudah dipahami.</em>
-                    </h2>
-                </div>
-
-                <p>
-                    KANORA DIGITAL adalah identitas proyek akademik yang mengolah dan menyajikan informasi kependudukan Kecamatan Kanor melalui pendekatan antarmuka digital, visualisasi data, dan eksplorasi informasi.
-                </p>
-            </div>
-
-            <div class="purpose-grid reveal">
-                <article class="purpose-card vision-card">
-                    <span class="purpose-index">01 / VISI</span>
-                    <h3>Visi</h3>
-                    <p>
-                        Menjadi platform informasi digital yang menyajikan data dan potensi Kecamatan Kanor secara informatif, transparan, dan mudah diakses.
-                    </p>
-                </article>
-
-                <article class="purpose-card">
-                    <span class="purpose-index">02 / MISI</span>
-                    <h3>Misi</h3>
-
-                    <ol>
-                        <li>Menyajikan data dan informasi Kecamatan Kanor secara terstruktur dan mudah dipahami.</li>
-                        <li>Mengembangkan visualisasi data interaktif untuk mendukung pemahaman dan pengamatan kondisi wilayah.</li>
-                    </ol>
-                </article>
-
-                <article class="purpose-card purpose-academic">
-                    <span class="purpose-index">03 / TUJUAN PROYEK</span>
-                    <h3>Tujuan Pembuatan Website</h3>
-
-                    <p>
-                        Website KANORA DIGITAL dibuat untuk memenuhi <b>tugas Ujian Akhir Semester (UAS)</b> mata kuliah <b>Pengantar Teknologi</b> pada Program Studi <b>Informatika</b> Sekolah Tinggi Teknologi Muhammadiyah AR Fachruddin Bojonegoro. Website ini menjadi bentuk penerapan teknologi informasi dalam menyajikan, mengelola, dan memvisualisasikan data kependudukan serta informasi wilayah Kecamatan Kanor secara digital dan interaktif.
-                    </p>
-                </article>
-            </div>
-
-            <div class="about-bottom reveal">
-                <div class="about-brand">
-                    <span class="brand-mark large-mark">
-                        <i></i>
-                        <i></i>
-                        <i></i>
-                    </span>
-
-                    <div>
-                        <b>KANORA<span>.</span></b>
-                        <small>TUNGGAL DATA KANOR</small>
-                    </div>
-                </div>
-
-                <div class="project-info">
-                    <div>
-                        <span>PROYEK</span>
-                        <b>Pengantar Teknologi</b>
+                        <span>WILAYAH</span>
+                        <strong>Kanor, Bojonegoro</strong>
                     </div>
 
                     <div>
-                        <span>PROGRAM STUDI</span>
-                        <b>Informatika</b>
-                    </div>
-
-                    <div>
-                        <span>DOSEN PENGAMPU</span>
-                        <b>Tomy Ivan Sugiharto, S. Kom, M. Kom.</b>
-                    </div>
-
-                    <div>
-                        <span>WILAYAH KAJIAN</span>
-                        <b>Kecamatan Kanor · Bojonegoro</b>
+                        <span>CAKUPAN</span>
+                        <strong>25 Desa</strong>
                     </div>
 
                     <div>
                         <span>PERIODE DATA</span>
-                        <b>2022 — 2026</b>
+                        <strong>2022–2026</strong>
                     </div>
                 </div>
-            </div>
 
-            <div class="academic-note">
-                PROYEK AKADEMIK · BUKAN PORTAL RESMI PEMERINTAH
+                <a href="#statistik" class="btn-primary">
+                    Lihat Data Kependudukan
+                </a>
+
             </div>
         </section>
+
+
+        <!-- STATISTIK -->
+
+        <section class="section" id="statistik">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">RINGKASAN DATA</span>
+                        <h2>Statistik Kependudukan</h2>
+                    </div>
+
+                    <div class="year-control">
+                        <label for="yearSelect">Pilih tahun data</label>
+                        <select id="yearSelect">
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Ringkasan jumlah penduduk berdasarkan data 25 desa
+                    yang tersedia pada tahun terpilih.
+                </p>
+
+                <div class="stat-grid">
+
+                    <article class="stat-card featured">
+                        <span class="stat-label">JUMLAH PENDUDUK</span>
+                        <strong id="totalPopulation">62.924</strong>
+                        <small id="totalYear">Jiwa pada tahun 2026</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-label">PENDUDUK LAKI-LAKI</span>
+                        <strong id="malePopulation">31.660</strong>
+                        <small id="malePercentage">50,3% dari total</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-label">PENDUDUK PEREMPUAN</span>
+                        <strong id="femalePopulation">31.264</strong>
+                        <small id="femalePercentage">49,7% dari total</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-label">JUMLAH DESA</span>
+                        <strong>25</strong>
+                        <small>Desa dalam cakupan data</small>
+                    </article>
+
+                </div>
+
+                <div class="chart-grid">
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">PERKEMBANGAN</span>
+                                <h3>Jumlah Penduduk Tahunan</h3>
+                            </div>
+                            <span class="unit">JIWA</span>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="populationChart"></canvas>
+                        </div>
+
+                        <p class="chart-note" id="trendSummary">
+                            Perubahan jumlah penduduk 2022–2026.
+                        </p>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">KOMPOSISI</span>
+                                <h3>Jenis Kelamin</h3>
+                            </div>
+                            <span class="unit" id="compositionYear">2026</span>
+                        </div>
+
+                        <div class="gender-chart">
+                            <div class="gender-bar">
+                                <div class="male-bar" id="maleBar"></div>
+                                <div class="female-bar" id="femaleBar"></div>
+                            </div>
+
+                            <div class="gender-legend">
+                                <div>
+                                    <span class="legend-dot male-dot"></span>
+                                    <span>Laki-laki</span>
+                                    <strong id="maleLegend">31.660</strong>
+                                </div>
+
+                                <div>
+                                    <span class="legend-dot female-dot"></span>
+                                    <span>Perempuan</span>
+                                    <strong id="femaleLegend">31.264</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="chart-note">
+                            Perbandingan jumlah penduduk laki-laki dan perempuan.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- PETA -->
+
+        <section class="section section-soft" id="peta">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">INFORMASI GEOGRAFIS</span>
+                        <h2>Lokasi Kecamatan Kanor</h2>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Peta geografis digunakan untuk menunjukkan lokasi
+                    Kecamatan Kanor. Peta ini belum menampilkan batas
+                    administrasi masing-masing desa.
+                </p>
+
+                <div class="map-panel">
+                    <div id="kanorMap"></div>
+
+                    <div class="map-caption">
+                        <strong>Kecamatan Kanor</strong>
+                        <span>Koordinat: -7.116397, 112.030319</span>
+                    </div>
+                </div>
+                </p>
+                
+            </div>
+        </section>
+
+
+        <!-- ANALISIS -->
+
+        <section class="section" id="analisis">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">HASIL PENGOLAHAN DATA</span>
+                        <h2>Analisis Kependudukan</h2>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Informasi berikut dihitung secara otomatis dari
+                    data penduduk yang dimasukkan ke dalam sistem.
+                </p>
+
+                <div class="analysis-grid">
+
+                    <article class="analysis-card">
+                        <span class="eyebrow">PERUBAHAN 2022–2026</span>
+                        <strong id="populationChange">+831</strong>
+                        <p id="populationChangeText">
+                            Perubahan jumlah penduduk selama periode pengamatan.
+                        </p>
+                    </article>
+
+                    <article class="analysis-card">
+                        <span class="eyebrow">PENDUDUK TERBANYAK</span>
+                        <strong id="highestVillage">Bakung</strong>
+                        <p id="highestValue">4.301 jiwa</p>
+                    </article>
+
+                    <article class="analysis-card">
+                        <span class="eyebrow">PENDUDUK TERSEDIKIT</span>
+                        <strong id="lowestVillage">Piyak</strong>
+                        <p id="lowestValue">1.125 jiwa</p>
+                    </article>
+
+                    <article class="analysis-card">
+                        <span class="eyebrow">SELISIH JENIS KELAMIN</span>
+                        <strong id="genderDifference">396</strong>
+                        <p id="genderDifferenceText">
+                            Selisih penduduk laki-laki dan perempuan.
+                        </p>
+                    </article>
+
+                </div>
+
+                <article class="panel ranking-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">PERBANDINGAN DESA</span>
+                            <h3>Lima Desa dengan Penduduk Terbanyak</h3>
+                        </div>
+                        <span class="unit" id="rankingYear">2026</span>
+                    </div>
+
+                    <div id="rankingList" class="ranking-list"></div>
+                </article>
+
+                <p class="source-note">
+                    Analisis merupakan hasil perhitungan dari data yang
+                    tersedia pada portal ini. Perubahan jumlah penduduk
+                    tidak dengan sendirinya menjelaskan penyebab perubahan.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- DIREKTORI DESA -->
+
+        <section class="section section-soft" id="desa">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">DATA PER WILAYAH</span>
+                        <h2>Direktori Data Desa</h2>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Cari nama desa untuk melihat jumlah penduduk
+                    dan komposisi jenis kelamin berdasarkan tahun.
+                </p>
+
+                <div class="directory-toolbar">
+                    <input
+                        type="search"
+                        id="villageSearch"
+                        placeholder="Cari nama desa..."
+                        aria-label="Cari nama desa"
+                    >
+
+                    <span id="villageCount">25 desa</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Nama Desa</th>
+                                <th>Laki-laki</th>
+                                <th>Perempuan</th>
+                                <th>Total</th>
+                                <th>Detail</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="villageTable"></tbody>
+                    </table>
+                </div>
+
+                <div id="villageDetail" class="village-detail hidden"></div>
+
+            </div>
+        </section>
+
+
+        <!-- SUMBER DATA -->
+
+        <section class="section" id="metodologi">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">TRANSPARANSI INFORMASI</span>
+                        <h2>Sumber dan Metodologi</h2>
+                    </div>
+                </div>
+
+                <div class="method-grid">
+
+                    <article class="method-card">
+                        <h3>Sumber data yang digunakan</h3>
+
+                        <p>
+                            Data kependudukan dalam website ini berasal
+                            dari file Excel pengolahan data penduduk
+                            Kecamatan Kanor periode 2022–2026.
+                        </p>
+
+                        <p>
+                            File tersebut memuat jumlah penduduk laki-laki,
+                            perempuan, dan total pada 25 desa.
+                        </p>
+                    </article>
+
+                    <article class="method-card">
+                        <h3>Metode pengolahan</h3>
+
+                        <ul>
+                            <li>Menjumlahkan penduduk laki-laki dan perempuan.</li>
+                            <li>Menghitung total penduduk setiap tahun.</li>
+                            <li>Membandingkan jumlah penduduk antar desa.</li>
+                            <li>Menghitung perubahan jumlah penduduk antar tahun.</li>
+                        </ul>
+                    </article>
+
+                    <article class="method-card">
+                        <h3>Status dan batasan data</h3>
+
+                        <p>
+                            Angka yang ditampilkan merupakan data olahan
+                            dari file Excel proyek. Angka tersebut belum
+                            dinyatakan sebagai data resmi yang telah
+                            diverifikasi oleh instansi pemerintah.
+                        </p>
+
+                        <p>
+                            Data 2026 perlu dikonfirmasi status periode
+                            dan finalisasinya sebelum dianggap sebagai
+                            data tahunan final.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="reference-links">
+                    <h3>Referensi eksternal</h3>
+
+                    <a
+                        href="https://data.bojonegorokab.go.id/datasets/jumlah-penduduk-menurut-desa-dan-jenis-kelamin-di-kecamatan-kanor"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Portal Satu Data Kabupaten Bojonegoro ↗
+                    </a>
+
+                    <a
+                        href="https://bojonegorokab.bps.go.id/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Badan Pusat Statistik Kabupaten Bojonegoro ↗
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
-    <!-- BAGIAN KAKI HALAMAN -->
-    <footer class="site-footer">
-        <div class="section-shell footer-inner">
-            <a class="brand footer-brand" href="#top">
-                <span class="brand-mark">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                </span>
 
-                <span class="brand-copy">
-                    <b>KANORA<span>.</span></b>
-                    <small>TUNGGAL DATA KANOR</small>
-                </span>
-            </a>
+    <footer class="footer">
+        <div class="container footer-content">
 
-            <p>Mengenal Kanor lebih jauh melalui data.</p>
-
-            <div class="footer-links">
-                <a href="#observatory">Pusat informasi</a>
-                <a href="#explore">Direktori desa</a>
-                <a href="#methodology">Metodologi</a>
-                <a href="#about">Tentang</a>
+            <div>
+                <strong>KANORA DIGITAL</strong>
+                <p>
+                    Portal Informasi dan Analisis Data Kependudukan
+                    Kecamatan Kanor.
+                </p>
             </div>
 
-            <div class="footer-bottom">
-                <span>© 2026 KANORA DIGITAL · PROYEK AKADEMIK</span>
-                <a href="#top">KEMBALI KE ATAS ↑</a>
+            <div class="footer-note">
+                Proyek akademik
+                <br>
+                Program Studi Informatika
             </div>
+
         </div>
     </footer>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-    <script src="script.js" defer></script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
 </body>
 </html>
